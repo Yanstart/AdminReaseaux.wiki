@@ -38,7 +38,7 @@ By default, Proxmox uses paid repositories. To configure free repositories:
  - 1. Remove files in /etc/apt/sources.list.d/*
  - 2. Edit /etc/apt/sources.list with the following:
 
-´´´plaintext
+´´´ plaintext
 deb http://ftp.debian.org/debian bookworm main contrib
 deb http://ftp.debian.org/debian bookworm-updates main contrib
 deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
