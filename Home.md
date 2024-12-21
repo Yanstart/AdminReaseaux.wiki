@@ -1,4 +1,4 @@
-## Navigation
+# Navigation
 
 - [Labo 1](labo-1)
 - [Labo 2](labo-2)
