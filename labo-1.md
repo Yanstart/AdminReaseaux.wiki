@@ -21,7 +21,7 @@ Vous allez apprendre à configurer une infrastructure réseau composée de Proxm
 
 ## 3. [Création de machines virtuelles](https://github.com/Yanstart/AdminReaseaux/wiki/labo-1-virtual-machines-creation)
 
-## 4. [Configuration de Debian 12](https://github.com/Yanstart/AdminReaseaux/wiki/debian-configuration)
+## 4. [Configuration de Debian 12](https://github.com/Yanstart/AdminReaseaux/wiki/labo-1-debian-configuration)
 
 ## Conclusion
 
