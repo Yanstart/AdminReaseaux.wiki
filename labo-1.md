@@ -19,8 +19,7 @@ Vous allez apprendre à configurer une infrastructure réseau composée de Proxm
 
 ## 2. [Configuration de Proxmox ](proxmox-configuration)
 
-
-## 3. Création de machines virtuelles dans l'hyperviseur
+## 3. [Création de machines virtuelles](virtual-machines-creation)
 
 ### Qu'est-ce qu'une machine virtuelle ?
 
