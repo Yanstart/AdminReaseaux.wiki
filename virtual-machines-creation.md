@@ -1,12 +1,14 @@
-### Qu'est-ce qu'une machine virtuelle ?
+# Création de Machines Virtuelles
+
+## Qu'est-ce qu'une machine virtuelle ?
 
 Une **machine virtuelle** est un logiciel qui imite un ordinateur complet, permettant d'exécuter des systèmes d'exploitation comme Linux ou Windows dans un environnement isolé. Chaque VM peut avoir son propre système d'exploitation et ses applications.
 
-### Objectif
+## Objectif
 
 Vous allez créer trois VMs : **debian-01**, **debian-02**, et **debian-03**.
 
-#### Étape 1 : Création de debian-01
+### Étape 1 : Création de debian-01
 
 - Cliquez sur **Create VM** et configurez les paramètres suivants :
   - **Node** : hyp-stu-32
@@ -26,11 +28,11 @@ Vous allez créer trois VMs : **debian-01**, **debian-02**, et **debian-03**.
     ![admin-des-réseaux-25 ](https://github.com/user-attachments/assets/ce46f9c2-cd73-438c-ba3b-e32ddee36ea7)
     ![admin-des-réseaux-26 ](https://github.com/user-attachments/assets/01d299be-5e12-4a1c-a176-3b14e8cea99a)
 
-#### Étape 2 : Création de debian-02
+### Étape 2 : Création de debian-02
 
 - Répétez les étapes pour **debian-01**, mais avec **Network** configuré sur **vmbr1**.
 
-#### Étape 3 : Création de debian-03 (Routeur)
+### Étape 3 : Création de debian-03 (Routeur)
 
 - Ajoutez trois interfaces réseau, connectées à **vmbr0**, **vmbr1**, et **vmbr2**.
   > Un routeur est un dispositif qui gère le trafic entre plusieurs réseaux.
@@ -39,18 +41,18 @@ Vous allez créer trois VMs : **debian-01**, **debian-02**, et **debian-03**.
 
 ## 4. Configuration de Debian 12
 
-### Objectif
+## Objectif
 
 Installer Debian et configurer le réseau pour que les VMs puissent communiquer.
 
-#### Étape 1 : Installation de Debian
+### Étape 1 : Installation de Debian
 
 - Démarrez chaque VM et suivez l'assistant d'installation :
   - **Partitionnement** : "Guided - use entire disk"
   - **Logiciels** : Installez uniquement les utilitaires standard
     ![admin-des-réseaux-27 ](https://github.com/user-attachments/assets/0bebc031-e5d8-4730-9a62-f47a28cc3660)
 
-#### Étape 2 : Configurer les adresses IP
+### Étape 2 : Configurer les adresses IP
 
 Chaque VM doit avoir une adresse IP spécifique pour pouvoir communiquer sur le réseau.
 ![admin-des-réseaux-28 ](https://github.com/user-attachments/assets/fa70b713-7f0a-4f0b-8278-d3b76c1d044e)
@@ -110,7 +112,7 @@ Chaque VM doit avoir une adresse IP spécifique pour pouvoir communiquer sur le 
     netmask 255.255.255.0
   ```
 
-#### Étape 3 : Activer le routage sur debian-03
+### Étape 3 : Activer le routage sur debian-03
 
 - Décommentez la ligne suivante dans **/etc/sysctl.conf** :
 
