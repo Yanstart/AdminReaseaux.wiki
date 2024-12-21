@@ -2,7 +2,7 @@
 
 ## Groupe : 32
 
-### Contributeurs :
+### Contributeurs
 
 - **Nicolas Biermez (Karitchi)**
 - **YANDO FOTSO Noël Junior (Yanstart)**
@@ -93,7 +93,7 @@ Utilisez **Remote Desktop Connection** pour accéder à la machine "jump" : `193
 
 #### Étape 2 : Accéder à l'interface web de Proxmox
 
-- Ouvrez un navigateur sur "jump" et accédez à **https://172.16.0.32:8006**.
+- Ouvrez un navigateur sur "jump" et accédez à **<https://172.16.0.32:8006>**.
 - Acceptez le certificat auto-signé.
   ![admin-des-réseaux-7 ](https://github.com/user-attachments/assets/3b72f94f-3515-4f58-8520-76eff5c197da)
   Utiliser le login créé sur proxmox à l'installation
@@ -244,9 +244,11 @@ Chaque VM doit avoir une adresse IP spécifique pour pouvoir communiquer sur le 
 #### Étape 3 : Activer le routage sur debian-03
 
 - Décommentez la ligne suivante dans **/etc/sysctl.conf** :
+
   ```
   net.ipv4.ip_forward=1
   ```
+
 - Appliquez les modifications :
 
   ```bash
@@ -257,10 +259,13 @@ Chaque VM doit avoir une adresse IP spécifique pour pouvoir communiquer sur le 
 
 - **Configurer les routes sur les autres VMs** :
   - **debian-01** :
+
     ```bash
     sudo ip route add 172.16.1.0/24 via 172.16.0.1
     ```
+
   - **debian-02** :
+
     ```bash
     sudo ip route add 172.16.0.0/24 via 172.16.1.1
     ```

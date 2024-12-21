@@ -6,7 +6,7 @@
 
 Cette étape vise à préparer l'environnement de stockage nécessaire pour les fichiers ISO volumineux et à assurer une base propre pour le déploiement des machines virtuelles.
 
-### Étapes :
+### Étapes
 
 1. **Nettoyage de l'espace de stockage** :
 
@@ -23,12 +23,12 @@ Cette étape vise à préparer l'environnement de stockage nécessaire pour les 
 
 Cette étape couvre la création et la configuration initiale des machines virtuelles Windows Server nécessaires pour le labo Active Directory.
 
-### Étapes :
+### Étapes
 
 1. **Téléchargement des ISOs** :
 
    - Nous sommes sensé téléchargez l'ISO de **Windows Server 2022** depuis le lien :  
-     [[Télécharger Windows Server 2022](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US)](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US). Mais le prof l'a fait pour nous et l'a mis à dispostion directement dans l'hyperviseur. Il faut juste la télécharger dans le dossier "directory"
+     [[Télécharger Windows Server 2022](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US)](<https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US>). Mais le prof l'a fait pour nous et l'a mis à dispostion directement dans l'hyperviseur. Il faut juste la télécharger dans le dossier "directory"
 
 2. **Création de deux VM** :
 
@@ -42,7 +42,7 @@ Cette étape couvre la création et la configuration initiale des machines virtu
 
 4. **Drivers VirtIO** :
    - Téléchargez l'ISO des drivers VirtIO pour le matériel virtuel (Dans notre cas il est à télécharger dans "directory"):  
-     [[Télécharger les Drivers VirtIO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso).
+     [[Télécharger les Drivers VirtIO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)](<https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso>).
 
 ## 3. **Installation et Configuration du Contrôleur de Domaine**
 
@@ -50,7 +50,7 @@ Cette étape couvre la création et la configuration initiale des machines virtu
 
 Cette étape consiste à installer Windows Server, configurer le réseau, et promouvoir la VM en tant que contrôleur de domaine.
 
-### Étapes :
+### Étapes
 
 1. **Installation de Windows Server 2022** :
 
@@ -77,6 +77,7 @@ Cette étape consiste à installer Windows Server, configurer le réseau, et pro
 
 5. **Vérification de l'Installation** :
    - Utilisez les commandes :
+
      ```bash
      dcdiag
      dcdiag /test:DNS
@@ -90,7 +91,7 @@ Cette étape consiste à installer Windows Server, configurer le réseau, et pro
 
 Cette étape vise à configurer les services DNS, DHCP et NTP pour assurer le bon fonctionnement du domaine.
 
-### Étapes :
+### Étapes
 
 1. **Configuration du Service DNS** :
 
@@ -109,7 +110,7 @@ Cette étape vise à configurer les services DNS, DHCP et NTP pour assurer le bo
 
 L’outil **Active Directory Users and Computers (ADUC)** permet de gérer les objets du domaine.
 
-### Étapes :
+### Étapes
 
 1. **Création des OU (Organizational Units)** :
 
@@ -137,7 +138,7 @@ L’outil **Active Directory Users and Computers (ADUC)** permet de gérer les o
 
 Configurer le poste client pour rejoindre le domaine et tester les fonctionnalités de l’Active Directory.
 
-### Étapes :
+### Étapes
 
 1. **Configuration DNS du Poste Client** :
 
@@ -160,7 +161,7 @@ Configurer le poste client pour rejoindre le domaine et tester les fonctionnalit
 
 Les **Group Policy Objects (GPO)** permettent d’appliquer des configurations centralisées aux utilisateurs et ordinateurs du domaine.
 
-### Étapes :
+### Étapes
 
 1. **Création de GPO pour les Paramètres NTP** :
 

@@ -4,7 +4,7 @@ cette version du rapport est issue de recherche et nous servira de support pour 
 
 ## Groupe : 32
 
-### Contributeurs :
+### Contributeurs
 
 - **Nicolas Biermez (Karitchi)**
 - **YANDO FOTSO Noël Junior (Yanstart)**
