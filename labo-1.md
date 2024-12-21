@@ -17,7 +17,7 @@ Vous allez apprendre à configurer une infrastructure réseau composée de Proxm
 
 ## 1. [Installation de Proxmox dans une Machine Virtuelle](proxmox-installation)
 
-## 2. Configuration de l'hyperviseur
+## 2. [Configuration de Proxmox ](proxmox-configuration)
 
 ### Qu'est-ce qu'un hyperviseur ?
 
