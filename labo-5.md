@@ -1,8 +1,13 @@
+# documentation
+
 cette version du rapport est issue de recherche et nous servira de support pour nous guider nous même à la realisation du labo
-## Groupe : 32  
-### Contributeurs :  
-- **Nicolas Biermez (Karitchi)**  
-- **YANDO FOTSO Noël Junior (Yanstart)**  
+
+## Groupe : 32
+
+### Contributeurs :
+
+- **Nicolas Biermez (Karitchi)**
+- **YANDO FOTSO Noël Junior (Yanstart)**
 
 ## Introduction
 
@@ -20,16 +25,17 @@ Avant de commencer l’installation de LibreNMS, il est nécessaire de préparer
 
 ### Étapes
 
-1. **Infrastructure Proxmox** :  
-   - Deux hôtes Proxmox configurés en cluster.  
-   - Capacité à déployer des machines virtuelles.  
+1. **Infrastructure Proxmox** :
 
-2. **Système Linux pour LibreNMS** :  
-   - Une VM sous **Ubuntu**, **CentOS**, ou **Debian** avec accès Internet.  
-   - Ressources recommandées :  
-     - **CPU** : 2 cœurs  
-     - **RAM** : 2 Go  
-     - **Stockage** : 20 Go  
+   - Deux hôtes Proxmox configurés en cluster.
+   - Capacité à déployer des machines virtuelles.
+
+2. **Système Linux pour LibreNMS** :
+   - Une VM sous **Ubuntu**, **CentOS**, ou **Debian** avec accès Internet.
+   - Ressources recommandées :
+     - **CPU** : 2 cœurs
+     - **RAM** : 2 Go
+     - **Stockage** : 20 Go
 
 ---
 
@@ -41,13 +47,14 @@ LibreNMS peut être installé de différentes manières : en utilisant des packa
 
 ### Étapes
 
-1. **Création d’une VM Linux** :  
-   - Créez une VM avec les paramètres suivants :  
-     - **Nom** : `librenms-server`  
-     - **OS** : Ubuntu 22.04  
-     - **CPU** : 2 cœurs  
-     - **RAM** : 2 Go  
-     - **Disque** : 20 Go  
+1. **Création d’une VM Linux** :
+
+   - Créez une VM avec les paramètres suivants :
+     - **Nom** : `librenms-server`
+     - **OS** : Ubuntu 22.04
+     - **CPU** : 2 cœurs
+     - **RAM** : 2 Go
+     - **Disque** : 20 Go
 
 2. **Installation des dépendances** :  
    Connectez-vous à la VM et exécutez les commandes suivantes pour installer les dépendances nécessaires :
@@ -59,7 +66,7 @@ LibreNMS peut être installé de différentes manières : en utilisant des packa
        php-mbstring snmp snmpd rrdtool git fping whois python3
    ```
 
-3. **Téléchargement de LibreNMS** :  
+3. **Téléchargement de LibreNMS** :
 
    ```bash
    cd /opt
@@ -67,7 +74,7 @@ LibreNMS peut être installé de différentes manières : en utilisant des packa
    sudo chown -R librenms:librenms /opt/librenms
    ```
 
-4. **Configuration de MySQL** :  
+4. **Configuration de MySQL** :
 
    ```bash
    sudo mysql -u root -p
@@ -93,8 +100,8 @@ LibreNMS peut être installé de différentes manières : en utilisant des packa
 6. **Configuration Web** :  
    Configurez **Nginx** pour héberger LibreNMS et redémarrez les services.
 
-7. **Accès à l’interface Web** :  
-   - Accédez à LibreNMS via : `http://<adresse-IP>/install.php`  
+7. **Accès à l’interface Web** :
+   - Accédez à LibreNMS via : `http://<adresse-IP>/install.php`
    - Suivez les instructions pour finaliser l’installation.
 
 ---
@@ -134,11 +141,11 @@ Après avoir installé LibreNMS, l’étape suivante consiste à ajouter vos hô
    sudo systemctl restart snmpd
    ```
 
-2. **Ajout des Hôtes à LibreNMS** :  
-   - Connectez-vous à l’interface LibreNMS.  
-   - Allez dans **Devices > Add Device**.  
-   - Entrez l’adresse IP de vos hôtes Proxmox.  
-   - Configurez la communauté SNMP (`public`).  
+2. **Ajout des Hôtes à LibreNMS** :
+   - Connectez-vous à l’interface LibreNMS.
+   - Allez dans **Devices > Add Device**.
+   - Entrez l’adresse IP de vos hôtes Proxmox.
+   - Configurez la communauté SNMP (`public`).
    - Cliquez sur **Add Device**.
 
 ---
@@ -151,21 +158,25 @@ Le **Simple Network Management Protocol (SNMP)** est un protocole de gestion ré
 
 ### Concepts Clés
 
-1. **OID (Object Identifier)** :  
-   - Identifie de manière unique un paramètre à surveiller.  
+1. **OID (Object Identifier)** :
+
+   - Identifie de manière unique un paramètre à surveiller.
    - Exemple : `.1.3.6.1.2.1.1.5.0` pour le nom de l’appareil.
 
-2. **MIB (Management Information Base)** :  
+2. **MIB (Management Information Base)** :
+
    - Base de données hiérarchique contenant des informations sur les objets gérés.
 
-3. **Authentification et Community** :  
-   - **Community** : Identifiant utilisé pour l’accès en lecture ou en écriture.  
+3. **Authentification et Community** :
+
+   - **Community** : Identifiant utilisé pour l’accès en lecture ou en écriture.
    - Exemple : `public` pour une lecture seule.
 
-4. **SNMPv3** :  
+4. **SNMPv3** :
+
    - Sécurise les communications avec **authentification** et **chiffrement**.
 
-5. **SNMP Traps** :  
+5. **SNMP Traps** :
    - Notifications envoyées par les appareils pour signaler des événements.
 
 ---
@@ -176,13 +187,15 @@ Le **Simple Network Management Protocol (SNMP)** est un protocole de gestion ré
 
 Wireshark permet d’analyser le trafic SNMP pour visualiser les requêtes et réponses entre LibreNMS et les hôtes Proxmox.
 
-1. **Requête SNMP** :  
+1. **Requête SNMP** :
+
    - Capture d’une requête GET pour interroger le nom d’hôte (`OID .1.3.6.1.2.1.1.5.0`).
 
-2. **Réponse SNMP** :  
+2. **Réponse SNMP** :
+
    - Réponse contenant le nom de l’hôte (`proxmox-01`).
 
-3. **Trap SNMP** :  
+3. **Trap SNMP** :
    - Capture d’un Trap SNMP signalant un événement système.
 
 ---

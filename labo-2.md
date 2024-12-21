@@ -1,4 +1,4 @@
-# Overview
+# documentation
 
 This lab aims to set up a cluster using two Proxmox hypervisors and configure a Storage Area Network (SAN) for shared virtual machine (VM) storage. The main objectives are to enhance load balancing, high availability, scalability, and centralized management across virtualized resources.
 
@@ -31,31 +31,31 @@ Main SAN Protocols:
 
 ## Addressing table (HYP-stu-321)
 
-| Numéro d'interface | Interface Linux (Nom) | Adresse MAC       | Bridge associé | Type   |
-|--------------------|-----------------------|--------------------|----------------|--------|
-| 1                  | enp6s18               | BC:24:11:78:CA:DA | mgmt           | Manuel |
-| 2                  | enp6s19               | BC:24:11:F2:87:62 | mig            | Manuel |
-| 3                  | enp6s20               | BC:24:11:6A:18:D1 | san            | Manuel |
-| 4                  | enp6s21               | BC:24:11:D2:68:C0 | lan            | Manuel |
-| 5                  | vmbr0                 | N/A                | N/A            | Statique |
-| 6                  | lan                   | N/A                | N/A            | Manuel |
-| 7                  | migration             | N/A                | N/A            | Statique |
-| 8                  | san                   | N/A                | N/A            | Statique |
+| Numéro d'interface | Interface Linux (Nom) | Adresse MAC       | Bridge associé | Type     |
+| ------------------ | --------------------- | ----------------- | -------------- | -------- |
+| 1                  | enp6s18               | BC:24:11:78:CA:DA | mgmt           | Manuel   |
+| 2                  | enp6s19               | BC:24:11:F2:87:62 | mig            | Manuel   |
+| 3                  | enp6s20               | BC:24:11:6A:18:D1 | san            | Manuel   |
+| 4                  | enp6s21               | BC:24:11:D2:68:C0 | lan            | Manuel   |
+| 5                  | vmbr0                 | N/A               | N/A            | Statique |
+| 6                  | lan                   | N/A               | N/A            | Manuel   |
+| 7                  | migration             | N/A               | N/A            | Statique |
+| 8                  | san                   | N/A               | N/A            | Statique |
 
 ## Addressing table (stu32)
+
 > I'll add the mac addresses later as the site is down.
 
-| Interface   | Type           | IP Address       | Gateway     | Bridge Associé |
-|-------------|----------------|------------------|-------------|----------------|
-| enp6s18     | Carte réseau   | N/A              | Non         | vmbr0          |
-| enp6s19     | Carte réseau   | N/A              | Non         | migration      |
-| enp6s20     | Carte réseau   | N/A              | Non         | san            |
-| enp6s21     | Carte réseau   | N/A              | Non         | lan            |
-| lan         | Linux Bridge   | N/A              | Non         | enp6s21        |
-| migration   | Linux Bridge   | 10.250.32.232/24 | Non         | enp6s19        |
-| san         | Linux Bridge   | 10.250.3.232/24  | Non         | enp6s20        |
-| vmbr0       | Linux Bridge   | 172.16.0.232/24  | 172.16.0.1  | enp6s18        |
-
+| Interface | Type         | IP Address       | Gateway    | Bridge Associé |
+| --------- | ------------ | ---------------- | ---------- | -------------- |
+| enp6s18   | Carte réseau | N/A              | Non        | vmbr0          |
+| enp6s19   | Carte réseau | N/A              | Non        | migration      |
+| enp6s20   | Carte réseau | N/A              | Non        | san            |
+| enp6s21   | Carte réseau | N/A              | Non        | lan            |
+| lan       | Linux Bridge | N/A              | Non        | enp6s21        |
+| migration | Linux Bridge | 10.250.32.232/24 | Non        | enp6s19        |
+| san       | Linux Bridge | 10.250.3.232/24  | Non        | enp6s20        |
+| vmbr0     | Linux Bridge | 172.16.0.232/24  | 172.16.0.1 | enp6s18        |
 
 [Storage area network - Wikipedia](https://en.wikipedia.org/wiki/Storage_area_network)
 [iSCSI - Wikipedia](https://en.wikipedia.org/wiki/ISCSI)
@@ -106,9 +106,11 @@ _**Note:**_ Don't forget to apply changes.
 These configurations should look like this. You can use the addressing table to check this.
 
 #### Hyperviseur hyp-stu-321
+
 ![image](https://github.com/user-attachments/assets/57457ed8-ef6a-4bf3-9aac-6f51a5780f2e)
 
 #### Hyperviseur stu32
+
 ![image](https://github.com/user-attachments/assets/e4d38b66-c4e2-4406-889e-d7fb53ee5fce)
 
 ## 4. Cluster Creation
@@ -133,6 +135,7 @@ Use _Datacenter > Cluster > Join Information_ from the first hypervisor to retri
 ### 5.1 iSCSI Setup
 
 #### 1. In _Datacenter > Storage > Add > iSCSI_
+
 > iSCSI (Internet Small Computer Systems Interface) is a protocol for transferring data between our storage devices over an IP network. It encapsulates SCSI commands in TCP/IP packets. It allows us to access remote disks as if they were local, which is particularly useful in our proxmox VE virtualisation environment in combination with lvm for logical disk flexibility.
 
 ![image](https://github.com/user-attachments/assets/dfae84ad-c83c-4f16-8cf2-8b463aabc30c)
@@ -148,7 +151,7 @@ Use _Datacenter > Cluster > Join Information_ from the first hypervisor to retri
 - Select the iSCSI disk as base storage.
 - Assign the volume name with your group number.
 - Set Shared to enabled, ensuring it’s available on all nodes.
-![image](https://github.com/user-attachments/assets/638d1e0c-9f2c-4db7-8cb3-165e20da72fd)
+  ![image](https://github.com/user-attachments/assets/638d1e0c-9f2c-4db7-8cb3-165e20da72fd)
 
 ## 6. Validation
 
