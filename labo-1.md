@@ -15,13 +15,13 @@ La **virtualisation** consiste à exécuter plusieurs systèmes d'exploitation (
 
 Vous allez apprendre à configurer une infrastructure réseau composée de Proxmox installé sur une machine virtuelle, ainsi que trois autres VMs Debian (une version de Linux très utilisée). Le but est d'interconnecter ces machines pour permettre la communication réseau et l'accès à Internet, avec l'une des VMs jouant le rôle de **routeur** (un dispositif qui dirige le trafic réseau, comme une boîte qui gère la connexion Internet chez vous).
 
-## 1. [Installation de Proxmox dans une Machine Virtuelle](labo 1 proxmox-installation)
+## 1. [Installation de Proxmox dans une Machine Virtuelle](https://github.com/Yanstart/AdminReaseaux/wiki/labo-1-proxmox-installation)
 
-## 2. [Configuration de Proxmox ](proxmox-configuration)
+## 2. [Configuration de Proxmox ](https://github.com/Yanstart/AdminReaseaux/wiki/labo-1-proxmox-configuration)
 
-## 3. [Création de machines virtuelles](virtual-machines-creation)
+## 3. [Création de machines virtuelles](https://github.com/Yanstart/AdminReaseaux/wiki/labo-1-virtual-machines-creation)
 
-## 4. [Configuration de Debian 12](debian-configuration)
+## 4. [Configuration de Debian 12](https://github.com/Yanstart/AdminReaseaux/wiki/debian-configuration)
 
 ## Conclusion
 
