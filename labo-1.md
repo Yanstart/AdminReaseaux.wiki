@@ -15,64 +15,7 @@ La **virtualisation** consiste à exécuter plusieurs systèmes d'exploitation (
 
 Vous allez apprendre à configurer une infrastructure réseau composée de Proxmox installé sur une machine virtuelle, ainsi que trois autres VMs Debian (une version de Linux très utilisée). Le but est d'interconnecter ces machines pour permettre la communication réseau et l'accès à Internet, avec l'une des VMs jouant le rôle de **routeur** (un dispositif qui dirige le trafic réseau, comme une boîte qui gère la connexion Internet chez vous).
 
----
-
-## 1. Installation de Proxmox dans une machine virtuelle
-
-### Préparation
-
-Pour commencer, assurez-vous d'être connecté au réseau de l'EPHEC afin d'accéder à la machine virtuelle **HYP-STU-321**, qui servira de base pour l'installation de Proxmox.
-
-#### Qu'est-ce que Proxmox ?
-
-**Proxmox** est un logiciel open source utilisé pour la **virtualisation** et la **gestion de conteneurs**. Il permet de créer et gérer facilement des machines virtuelles. C'est un choix populaire pour les **centres de données** (lieux où sont stockés les serveurs d'entreprises) et les **serveurs domestiques**. L'utilisation d'une machine virtuelle pour installer Proxmox est une bonne manière d'apprendre comment les centres de données modernes fonctionnent.
-
-#### Étape 1 : Connexion à l'hyperviseur distant
-
-- **Adresse** : `hyp-03.lssystem.be`
-- **Identifiants** :
-  - **Nom d'utilisateur** : `stu32`
-  - **Mot de passe** : `Test1234`
-- **Important** : Changez immédiatement le mot de passe après la première connexion :
-
-  > Le login nous donne accès à une seule des machines (hyp-03 dans notre cas) car notre numéro de groupe commence par le chiffre 3
-
-  ```bash
-  passwd
-  ```
-
-  ![image](https://github.com/user-attachments/assets/5059268e-3250-4249-a44c-26f8511092d4)
-
-  > Pourquoi changer le mot de passe ? Il est crucial de sécuriser l'accès aux systèmes. Les mots de passe par défaut sont souvent connus et doivent être changés pour éviter les intrusions.
-
-#### Étape 2 : Démarrer la machine virtuelle HYP-STU-321
-
-- Sélectionnez **HYP-STU-321** dans l'interface de gestion.
-- Cliquez sur **start** pour démarrer la machine.
-  > Démarrer une machine virtuelle revient à allumer un ordinateur. La différence est qu'ici, la machine n'est qu'un logiciel qui simule le matériel d'un vrai ordinateur.
-
-#### Étape 3 : Installation de Proxmox
-
-Suivez les instructions de l'installateur graphique :
-
-> Choississez le mode grafique et suivez les instructions en utilisant les données ci-dessous
-
-- **Pays** : Belgique
-- **Fuseau horaire** : CET (Central European Time)
-- **Clavier** : Français (Belgique)
-- **Mot de passe** : Choisissez un mot de passe sécurisé
-- **Adresse e-mail** : Fournissez une adresse e-mail valide pour recevoir les notifications système.
-- **Disque** : Sélectionnez le disque de 8 Go pour l'installation.
-- **Adresse IP** : `172.16.0.32/24` (Une adresse IP permet d'identifier un appareil sur un réseau)
-- **Passerelle** : `172.16.0.1` (Le routeur qui connecte le réseau à Internet)
-- **DNS** : `1.1.1.1` (Cloudflare, un fournisseur de services DNS qui transforme les adresses web en adresses IP)
-- **Nom de domaine complet (FQDN)** : `hyp-stu-32.ephec.lab`
-- **Interface réseau** : Sélectionnez l'interface disponible pour le réseau principal.
-  ![admin-des-réseaux-2 ](https://github.com/user-attachments/assets/14b9fdf6-b779-4c30-a549-cf005332adbd)
-
-L'installation de Proxmox peut prendre plusieurs minutes. Une fois terminée,
-
----
+## 1. [Installation de Proxmox dans une Machine Virtuelle](modules/proxmox-installation.md)
 
 ## 2. Configuration de l'hyperviseur
 
@@ -115,15 +58,13 @@ Utilisez **Remote Desktop Connection** pour accéder à la machine "jump" : `193
 - Allez dans **Datacenter > hyp-stu-32 > Disks**.
 - Créez un volume ZFS en **RAID 1** avec les deux disques disponibles (nommé **VMs**).
   > Le **RAID 1** est une configuration qui duplique les données sur deux disques pour plus de sécurité. En cas de panne d'un disque, les données restent accessibles sur l'autre.
-  > ![admin-des-réseaux-13 ](https://github.com/user-attachments/assets/61d77c75-3a6d-4fa9-8898-f1111d06b5af)
-  > ![admin-des-réseaux-14 ](https://github.com/user-attachments/assets/743a4b38-94c4-4244-91ef-5e7dbacb7330)
+  > ![admin-des-réseaux-13 ](https://github.com/user-attachments/assets/61d77c75-3a6d-4fa9-8898-f1111d06b5af) > ![admin-des-réseaux-14 ](https://github.com/user-attachments/assets/743a4b38-94c4-4244-91ef-5e7dbacb7330)
 
 #### Étape 5 : Télécharger l'ISO de Debian 12
 
 - Dans **Datacenter > hyp-stu-32 > local > ISO**, cliquez sur **Download from URL** et entrez l'URL de l'image ISO de **Debian 12**.
   > Un fichier **ISO** est une copie d'un disque de démarrage, souvent utilisé pour installer des systèmes d'exploitation comme **Debian**, une version populaire de Linux.
-  > ![admin-des-réseaux-15 ](https://github.com/user-attachments/assets/39e177e5-0c04-453f-ac0c-06e2a056f7e9)
-  > ![admin-des-réseaux-16 ](https://github.com/user-attachments/assets/77c6eef7-d7d0-417c-bd9c-02b7fcff3982)
+  > ![admin-des-réseaux-15 ](https://github.com/user-attachments/assets/39e177e5-0c04-453f-ac0c-06e2a056f7e9) > ![admin-des-réseaux-16 ](https://github.com/user-attachments/assets/77c6eef7-d7d0-417c-bd9c-02b7fcff3982)
 
 ---
 
@@ -258,6 +199,7 @@ Chaque VM doit avoir une adresse IP spécifique pour pouvoir communiquer sur le 
   > Le routage permet aux VMs de communiquer entre différents sous-réseaux, ce qui est essentiel pour le partage des ressources.
 
 - **Configurer les routes sur les autres VMs** :
+
   - **debian-01** :
 
     ```bash
