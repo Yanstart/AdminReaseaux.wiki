@@ -21,6 +21,8 @@ Vous allez apprendre à configurer une infrastructure réseau composée de Proxm
 
 ## 3. [Création de machines virtuelles](virtual-machines-creation)
 
+## 4. [Configuration de Debian 12](debian-configuration)
+
 ## Conclusion
 
 Ce TP vous a permis de créer un environnement de virtualisation avec **Proxmox**, de configurer plusieurs machines **Debian**, et de mettre en place un réseau avec routage. Vous avez découvert les concepts de la virtualisation, de la configuration réseau sous **Linux**, et du routage, essentiels dans le domaine des technologies de l'information.
