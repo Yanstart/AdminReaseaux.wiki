@@ -1,78 +1,65 @@
-# documentation
+# Documentation
 
-This lab aims to set up a cluster using two Proxmox hypervisors and configure a Storage Area Network (SAN) for shared virtual machine (VM) storage. The main objectives are to enhance load balancing, high availability, scalability, and centralized management across virtualized resources.
+Ce laboratoire a pour objectif de configurer un cluster en utilisant deux hyperviseurs Proxmox et un réseau de stockage partagé (SAN) pour le stockage partagé des machines virtuelles (VM). Les principaux objectifs sont d'améliorer l'équilibrage de charge, la haute disponibilité, l'évolutivité et la gestion centralisée des ressources virtualisées.
 
-## Goals
+## Objectifs
 
-- Establish a two-node Proxmox cluster.
-- Configure SAN with iSCSI storage for shared access across nodes.
-- Validate VM migration between nodes for high availability and load distribution.
+- Configurer un cluster Proxmox à deux nœuds.
+- Configurer un SAN avec stockage iSCSI pour un accès partagé entre les nœuds.
+- Valider la migration des VMs entre les nœuds pour garantir la haute disponibilité et la distribution des charges.
 
-## 1. Introduction to Clustering and SAN
+## 1. Introduction au Clustering et au SAN
 
 ### 1.1 Clustering
 
-A cluster consists of multiple hypervisors functioning as a single entity, providing several advantages:
+Un cluster est composé de plusieurs hyperviseurs fonctionnant comme une entité unique, offrant plusieurs avantages :
 
-- Load Balancing: Distributes VMs across nodes to optimize resources.
-- High Availability: Allows automatic migration of VMs if a hypervisor fails.
-- Scalability: Easy addition or removal of hypervisors.
-- Centralized Management: A cluster often operates under a centralized management system.
+- **Équilibrage de charge** : Répartit les VMs entre les nœuds pour optimiser les ressources.
+- **Haute disponibilité** : Permet la migration automatique des VMs en cas de défaillance d'un hyperviseur.
+- **Évolutivité** : Ajout ou suppression facile d'hyperviseurs.
+- **Gestion centralisée** : Un cluster fonctionne généralement sous un système de gestion centralisé.
 
-### 1.2 Storage Area Network (SAN)
+### 1.2 Réseau de Stockage (SAN)
 
-SAN provides network-based storage accessible at a low level, simulating direct-attached storage. It offers benefits for cluster environments by ensuring shared, resilient access to virtual storage resources.
+Le SAN offre un stockage basé sur le réseau accessible à bas niveau, simulant un stockage directement attaché. Il est particulièrement utile dans les environnements de cluster en garantissant un accès partagé et résilient aux ressources de stockage virtualisées.
 
-Main SAN Protocols:
+#### Protocoles principaux de SAN :
+- **Fibre Channel** : Réseau haute vitesse, faible latence et sans pertes.
+- **iSCSI** : Utilise TCP/IP standard pour un déploiement plus simple dans les petits réseaux.
 
-> Fibre Channel: High-speed, low-latency, lossless network.
-> iSCSI: Uses standard TCP/IP for easier deployment in smaller networks.
-> References:
+**Références :**
+- [Storage area network - Wikipedia](https://en.wikipedia.org/wiki/Storage_area_network)
+- [iSCSI - Wikipedia](https://en.wikipedia.org/wiki/ISCSI)
 
-## Addressing table (HYP-stu-321)
+---
+
+## Table d'adressage (HYP-stu-321)
 
 | Numéro d'interface | Interface Linux (Nom) | Adresse MAC       | Bridge associé | Type     |
-| ------------------ | --------------------- | ----------------- | -------------- | -------- |
-| 1                  | enp6s18               | BC:24:11:78:CA:DA | mgmt           | Manuel   |
-| 2                  | enp6s19               | BC:24:11:F2:87:62 | mig            | Manuel   |
-| 3                  | enp6s20               | BC:24:11:6A:18:D1 | san            | Manuel   |
-| 4                  | enp6s21               | BC:24:11:D2:68:C0 | lan            | Manuel   |
-| 5                  | vmbr0                 | N/A               | N/A            | Statique |
-| 6                  | lan                   | N/A               | N/A            | Manuel   |
-| 7                  | migration             | N/A               | N/A            | Statique |
-| 8                  | san                   | N/A               | N/A            | Statique |
+|---------------------|-----------------------|-------------------|----------------|----------|
+| 1                   | enp6s18              | BC:24:11:78:CA:DA | mgmt           | Manuel   |
+| 2                   | enp6s19              | BC:24:11:F2:87:62 | mig            | Manuel   |
+| 3                   | enp6s20              | BC:24:11:6A:18:D1 | san            | Manuel   |
+| 4                   | enp6s21              | BC:24:11:D2:68:C0 | lan            | Manuel   |
+| 5                   | vmbr0                | N/A               | N/A            | Statique |
+| 6                   | lan                  | N/A               | N/A            | Manuel   |
+| 7                   | migration            | N/A               | N/A            | Statique |
+| 8                   | san                  | N/A               | N/A            | Statique |
 
-## Addressing table (stu32)
+---
 
-> I'll add the mac addresses later as the site is down.
+## 2. Pré-requis
 
-| Interface | Type         | IP Address       | Gateway    | Bridge Associé |
-| --------- | ------------ | ---------------- | ---------- | -------------- |
-| enp6s18   | Carte réseau | N/A              | Non        | vmbr0          |
-| enp6s19   | Carte réseau | N/A              | Non        | migration      |
-| enp6s20   | Carte réseau | N/A              | Non        | san            |
-| enp6s21   | Carte réseau | N/A              | Non        | lan            |
-| lan       | Linux Bridge | N/A              | Non        | enp6s21        |
-| migration | Linux Bridge | 10.250.32.232/24 | Non        | enp6s19        |
-| san       | Linux Bridge | 10.250.3.232/24  | Non        | enp6s20        |
-| vmbr0     | Linux Bridge | 172.16.0.232/24  | 172.16.0.1 | enp6s18        |
+Assurez-vous de disposer de :
+1. Deux VMs Debian préparées lors du laboratoire précédent.
+2. Deux hyperviseurs Proxmox, dont un nouvellement installé pour ce cluster.
 
-[Storage area network - Wikipedia](https://en.wikipedia.org/wiki/Storage_area_network)
-[iSCSI - Wikipedia](https://en.wikipedia.org/wiki/ISCSI)
+### 2.1 Configuration des dépôts pour Proxmox
 
-## 2. Prerequisites
+Par défaut, Proxmox utilise des dépôts payants. Pour configurer des dépôts gratuits :
 
-Ensure you have:
-
-Two Debian VMs prepared in the previous lab.
-Two Proxmox hypervisors, where one is newly installed for this cluster.
-
-### 2.1 Repository Setup for Proxmox
-
-By default, Proxmox uses paid repositories. To configure free repositories:
-
-1. Remove files in /etc/apt/sources.list.d/\*
-2. Replace /etc/apt/sources.list by the following:
+1. Supprimez les fichiers dans `/etc/apt/sources.list.d/*`.
+2. Remplacez le contenu de `/etc/apt/sources.list` par :
 
 ```txt
 deb http://ftp.debian.org/debian bookworm main contrib
@@ -81,85 +68,50 @@ deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 
-## 3. Network Preparation
+---
 
-Configure network bridges for each hypervisor:
+## 3. Préparation Réseau
 
-### 1. san bridge
+Configurez des ponts réseau (bridges) pour chaque hyperviseur.
 
-- IP: 10.250.3.32 and 10.250.3.32
-- Interface: Linked to SAN network
-- MTU: Set to 9000
+### 1. Bridge SAN
+- IP : 10.250.3.32 et 10.250.3.33
+- Interface : Liée au réseau SAN
+- MTU : Réglez sur 9000
 
-### 2. migration bridge
+### 2. Bridge Migration
+- IP : 10.250.3.32 et 10.250.3.33
+- Interface : Connectée au réseau de migration
 
-- IP: 10.250.3.32 and 10.250.3.32
-- Interface: Connected to migration network
+### 3. Bridge LAN
+- Pas d'IP nécessaire
+- Activez les VLANs
+- Interface : Connectée au réseau LAN
 
-### 3. lan bridge
+---
 
-- IP: no IP required
-- Enable VLANs
-- Interface: Connected to lan network
+## 4. Création du Cluster
 
-_**Note:**_ Don't forget to apply changes.
-These configurations should look like this. You can use the addressing table to check this.
+### 1. Créer un cluster sur le premier hyperviseur
+- Naviguez vers _Datacenter > Cluster > Create Cluster_.
+- Utilisez le bridge de migration pour le réseau de cluster.
 
-#### Hyperviseur hyp-stu-321
+### 2. Joindre le cluster depuis le second hyperviseur
+Utilisez les informations obtenues dans _Datacenter > Cluster > Join Information_ du premier hyperviseur.
 
-![image](https://github.com/user-attachments/assets/57457ed8-ef6a-4bf3-9aac-6f51a5780f2e)
+---
 
-#### Hyperviseur stu32
+## 5. Configuration du SAN
 
-![image](https://github.com/user-attachments/assets/e4d38b66-c4e2-4406-889e-d7fb53ee5fce)
+### 5.1 Configuration iSCSI
+1. Ajoutez iSCSI dans _Datacenter > Storage > Add > iSCSI_.
+2. Paramétrez :
+   - **IP du portail** : 10.250.32.1
+   - **Nœuds** : Tous
 
-## 4. Cluster Creation
-
-To set up the cluster:
-
-### 1. Create Cluster on the first hypervisor
-
-- Navigate to _Datacenter > Cluster > Create Cluster_.
-- Use the migration bridge for the cluster network.
-
-### 2. Join Cluster from the second hypervisor
-
-Use _Datacenter > Cluster > Join Information_ from the first hypervisor to retrieve details.
-![image](https://github.com/user-attachments/assets/7b24745c-338b-4575-9621-6db289ce24dc)
-![image](https://github.com/user-attachments/assets/effcb025-49ce-4fd4-a7f9-877c11e62fcc)
-
-![image](https://github.com/user-attachments/assets/213c5699-41bc-43be-af59-889a73ac1a8e)
-
-## 5. Configuring the SAN
-
-### 5.1 iSCSI Setup
-
-#### 1. In _Datacenter > Storage > Add > iSCSI_
-
-> iSCSI (Internet Small Computer Systems Interface) is a protocol for transferring data between our storage devices over an IP network. It encapsulates SCSI commands in TCP/IP packets. It allows us to access remote disks as if they were local, which is particularly useful in our proxmox VE virtualisation environment in combination with lvm for logical disk flexibility.
-
-![image](https://github.com/user-attachments/assets/dfae84ad-c83c-4f16-8cf2-8b463aabc30c)
-![image](https://github.com/user-attachments/assets/0e830606-f986-410a-8cfc-8b07cb9131ef)
-
-- Portal IP: 10.250.32.1
-- Set Nodes to All.
-
-### 5.2 Creating LVM on iSCSI Storage
-
-#### 1. Add LVM
-
-- Select the iSCSI disk as base storage.
-- Assign the volume name with your group number.
-- Set Shared to enabled, ensuring it’s available on all nodes.
-  ![image](https://github.com/user-attachments/assets/638d1e0c-9f2c-4db7-8cb3-165e20da72fd)
+---
 
 ## 6. Validation
 
-### 1. Ping Test
-
-- Confirm network connectivity between VMs on the new bridges.
-
-### 2. VM Migration
-
-- Migrate a VM to the new LVM storage.
-- Confirm connectivity post-migration with another ping test.
+1. **Test Ping** : Vérifiez la connectivité réseau entre les VMs.
+2. **Migration de VM** : Migrez une VM vers le nouveau stockage LVM. Confirmez la connectivité après migration par un autre test de ping.
